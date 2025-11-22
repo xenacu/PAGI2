@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Servicios Generales Eduardo Lopez Ríos - Soluciones industriales de arenado, pintura, mecánica, electricidad y soldadura.">
+    
+    <title>Servicios Generales ELR | Soluciones Industriales</title>
+    
+    <link rel="icon" href="images/LOGOB.png" type="image/png">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --primary: #2c3e50;    /* Azul oscuro corporativo */
+            --accent: #e67e22;     /* Naranja industrial */
+            --light: #f4f7f6;      /* Fondo gris muy claro */
+            --white: #ffffff;
+            --text: #333333;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 { margin-top: 0; }
+        a { text-decoration: none; transition: 0.3s; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            background: var(--primary);
+            padding: 10px 0; /* Reduje un poco el padding para acomodar el logo */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Estilo para el Logo en el menú */
+        .nav-logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo-img {
+            height: 70px; /* Tamaño del logo */
+            width: auto;
+            border-radius: 50%; /* Lo hace redondo */
+            border: 2px solid rgba(255, 255, 255, 0.8); /* Borde blanco sutil para resaltar */
+            background: white; /* Fondo blanco por si el PNG tiene transparencia */
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo-img:hover {
+            transform: scale(1.05); /* Efecto zoom suave */
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-cotizar {
+            background: var(--accent);
+            padding: 10px 25px;
+            border-radius: 50px; /* Botón redondeado */
+            color: white !important;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-cotizar:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        /* --- PORTADA (HERO) --- */
+        .hero {
+            /* Puedes cambiar esta URL por una foto real de tu taller */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1920&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .btn-hero {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* --- SECCIÓN DE SERVICIOS --- */
+        .section-padding { padding: 80px 0; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 2.5em;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-card-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .service-card-content h3 {
+            color: var(--primary);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* --- SOBRE NOSOTROS --- */
+        .about-section { background: var(--white); }
+
+        /* --- CONTACTO --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover { background: #1a252f; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a252f;
+            color: #95a5a6;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 5px solid var(--accent);
+        }
+
+        /* --- WHATSAPP FLOTANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        /* --- RESPONSIVE (Móvil) --- */
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-logo-img {
+                height: 60px; /* Logo un poco más chico en celular */
+            }
+
+            .hero-content h1 { font-size: 2em; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#inicio" class="nav-logo-container">
+                <img src="images/LOGOB.png" alt="Logo Servicios Generales ELR" class="nav-logo-img">
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto" class="btn-cotizar">Cotizar Ahora</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container hero-content">
+            <div>
+                <h1>Servicios Generales Eduardo Lopez Ríos</h1>
+                <p>Expertos en mantenimiento industrial, soldadura y estructuras metálicas. Calidad y seguridad garantizada.</p>
+                <a href="#servicios" class="btn-hero">Ver Servicios</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="servicios" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios</h2>
+                <p>Soluciones integrales para la industria moderna.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="images/arenado.png" alt="Servicio de Arenado">
+                    <div class="service-card-content">
+                        <h3>Arenado Industrial</h3>
+                        <p>Limpieza abrasiva profunda para eliminar óxido y contaminantes, preparando superficies perfectas.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/pintado.png" alt="Servicio de Pintado">
+                    <div class="service-card-content">
+                        <h3>Pintado Industrial</h3>
+                        <p>Aplicación de recubrimientos epóxicos y poliuretanos para máxima protección anticorrosiva.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/mecanica.png" alt="Servicio de Mecánica">
+                    <div class="service-card-content">
+                        <h3>Mecánica</h3>
+                        <p>Mantenimiento preventivo y correctivo de maquinaria, ajuste de piezas y montaje de equipos.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/electrico.png" alt="Servicio Eléctrico">
+                    <div class="service-card-content">
+                        <h3>Electricidad</h3>
+                        <p>Instalaciones de tableros, cableado estructurado, automatización y mantenimiento eléctrico.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/soldadura.png" alt="Servicio de Soldadura">
+                    <div class="service-card-content">
+                        <h3>Soldadura</h3>
+                        <p>Soldadura especializada (TIG, MIG/MAG, Arco) para estructuras pesadas y reparaciones críticas.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/carpinteria.png" alt="Servicio de Carpintería">
+                    <div class="service-card-content">
+                        <h3>Carpintería</h3>
+                        <p>Diseño y fabricación de encofrados, parihuelas y estructuras de madera para soporte industrial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="section-padding about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre Nosotros</h2>
+            </div>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.2em; color: #555;">
+                    En <strong>Servicios Generales Eduardo Lopez Ríos</strong>, somos especialistas comprometidos con la excelencia operativa. 
+                    Con amplia experiencia en el sector industrial, brindamos soluciones que optimizan la productividad y garantizan la seguridad de sus instalaciones.
+                    <br><br>
+                    Nuestro equipo técnico está altamente capacitado para responder ante cualquier desafío de mantenimiento, fabricación o reparación.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-padding" style="background-color: #e9ecef;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contáctanos</h2>
+                <p>Estamos listos para atender su proyecto. Solicite una cotización hoy mismo.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <p><strong>📞 Celular:</strong><br>990-011-709</p>
+                    <p><strong>📍 Ubicación:</strong><br>Disponible en Lima y Provincias</p>
+                    <p><strong>📧 Correo:</strong><br>contacto@serviciosgeneraleselr.com</p>
+                    <p><strong>⏰ Horario de Atención:</strong><br>Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label>Nombre Completo / Empresa:</label>
+                        <input type="text" placeholder="Ej: Juan Pérez SAC" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Teléfono de Contacto:</label>
+                        <input type="text" placeholder="Para llamarlo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Servicio Requerido:</label>
+                        <select>
+                            <option>Seleccione una opción...</option>
+                            <option>Soldadura y Estructuras</option>
+                            <option>Mantenimiento Mecánico</option>
+                            <option>Servicios Eléctricos</option>
+                            <option>Arenado y Pintura</option>
+                            <option>Carpintería</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Detalles del Proyecto:</label>
+                        <textarea rows="4" placeholder="Describa brevemente lo que necesita..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Servicios Generales Eduardo Lopez Ríos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51990011709" class="whatsapp-float" target="_blank">
+        <svg width="35" height="35" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
