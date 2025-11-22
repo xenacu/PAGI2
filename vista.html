@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Servicios Generales Eduardo Lopez Ríos - Soluciones industriales de arenado, pintura, mecánica, electricidad y soldadura.">
+    <meta name="description" content="Servicios Generales Eduardo Lopez Ríos - Mantenimiento Mecánico, Hidráulico y Soldadura en Iquitos y Pucallpa.">
     
     <title>Servicios Generales ELR | Soluciones Industriales</title>
     
     <link rel="icon" href="images/LOGOB.png" type="image/png">
     
     <style>
-        /* --- VARIABLES DE COLOR --- */
+        /* --- VARIABLES --- */
         :root {
-            --primary: #2c3e50;    /* Azul oscuro corporativo */
-            --accent: #e67e22;     /* Naranja industrial */
-            --light: #f4f7f6;      /* Fondo gris muy claro */
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --light: #f4f7f6;
             --white: #ffffff;
             --text: #333333;
         }
 
-        /* --- ESTILOS GENERALES --- */
+        /* --- GENERAL --- */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
@@ -27,302 +27,168 @@
             background-color: var(--light);
             color: var(--text);
             line-height: 1.6;
+            overflow-x: hidden; /* Importante para el slider */
         }
         
-        html {
-            scroll-behavior: smooth;
-        }
-
+        html { scroll-behavior: smooth; }
         h1, h2, h3 { margin-top: 0; }
         a { text-decoration: none; transition: 0.3s; }
-
+        img { max-width: 100%; display: block; }
+        
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* --- BARRA DE NAVEGACIÓN --- */
+        /* --- NAVBAR --- */
         .navbar {
             background: var(--primary);
-            padding: 10px 0; /* Reduje un poco el padding para acomodar el logo */
+            padding: 10px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .nav-logo-img { height: 85px; width: auto; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); background: white; transition: transform 0.3s ease; }
+        .nav-logo-img:hover { transform: scale(1.05); }
+        .brand-text { display: flex; flex-direction: column; }
+        .brand-name { color: var(--white); font-weight: 800; font-size: 1.2em; line-height: 1.1; text-transform: uppercase; letter-spacing: 1px; }
+        .brand-sub { color: var(--accent); font-weight: 400; font-size: 0.9em; letter-spacing: 1px; }
+        
+        .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; }
+        .nav-links a { color: var(--white); font-weight: 500; font-size: 1.1em; }
+        .nav-links a:hover { color: var(--accent); }
 
-        /* Estilo para el Logo en el menú */
-        .nav-logo-container {
-            display: flex;
-            align-items: center;
-        }
+        .btn-cotizar { background: var(--accent); padding: 10px 20px; border-radius: 50px; color: white !important; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-cotizar:hover { background: #d35400; transform: translateY(-2px); }
 
-        .nav-logo-img {
-            height: 70px; /* Tamaño del logo */
-            width: auto;
-            border-radius: 50%; /* Lo hace redondo */
-            border: 2px solid rgba(255, 255, 255, 0.8); /* Borde blanco sutil para resaltar */
-            background: white; /* Fondo blanco por si el PNG tiene transparencia */
-            transition: transform 0.3s ease;
-        }
-
-        .nav-logo-img:hover {
-            transform: scale(1.05); /* Efecto zoom suave */
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-            margin: 0;
-            padding: 0;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--white);
-            font-weight: 500;
-            font-size: 1.1em;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .btn-cotizar {
-            background: var(--accent);
-            padding: 10px 25px;
-            border-radius: 50px; /* Botón redondeado */
-            color: white !important;
-            font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .btn-cotizar:hover {
-            background: #d35400;
-            transform: translateY(-2px);
-        }
-
-        /* --- PORTADA (HERO) --- */
+        /* --- HERO --- */
         .hero {
-            /* Puedes cambiar esta URL por una foto real de tu taller */
             background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
                         url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1920&auto=format&fit=crop'); 
-            background-size: cover;
-            background-position: center;
-            height: 85vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
+            background-size: cover; background-position: center; height: 85vh; display: flex; align-items: center; text-align: center; color: var(--white);
         }
+        .hero-content h1 { font-size: 3em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content p { font-size: 1.4em; margin-bottom: 35px; max-width: 800px; margin-left: auto; margin-right: auto; font-weight: 300; }
+        .btn-hero { background: var(--accent); color: white; padding: 15px 40px; font-size: 1.2em; border-radius: 5px; font-weight: bold; text-transform: uppercase; }
 
-        .hero-content h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            letter-spacing: 1px;
-        }
+        /* --- SECCIONES --- */
+        .section-padding { padding: 70px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; color: var(--primary); }
+        .section-title h2 { font-size: 2.5em; position: relative; display: inline-block; padding-bottom: 15px; text-transform: uppercase; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent); }
 
-        .hero-content p {
-            font-size: 1.5em;
-            margin-bottom: 35px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 300;
-        }
-
-        .btn-hero {
-            background: var(--accent);
-            color: white;
-            padding: 15px 40px;
-            font-size: 1.2em;
-            border-radius: 5px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-
-        /* --- SECCIÓN DE SERVICIOS --- */
-        .section-padding { padding: 80px 0; }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            color: var(--primary);
-        }
-
-        .section-title h2 {
-            font-size: 2.5em;
-            position: relative;
-            display: inline-block;
-            padding-bottom: 15px;
-            text-transform: uppercase;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--accent);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background-color: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        /* --- SERVICIOS (NUEVO CARRUSEL INFINITO) --- */
+        /* Contenedor que oculta lo que se sale */
+        .slider-container {
+            width: 100%;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
         }
 
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .service-card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .service-card-content {
-            padding: 25px;
-            text-align: center;
-        }
-
-        .service-card-content h3 {
-            color: var(--primary);
-            font-size: 1.5em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        /* --- SOBRE NOSOTROS --- */
-        .about-section { background: var(--white); }
-
-        /* --- CONTACTO --- */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 50px;
-            background: var(--white);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
-
-        .contact-info h3 {
-            color: var(--primary);
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .form-group { margin-bottom: 20px; }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        .form-group input, 
-        .form-group select, 
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box;
-            font-family: inherit;
-            font-size: 1rem;
-        }
-
-        .btn-submit {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.1em;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.3s;
-            font-weight: bold;
-        }
-
-        .btn-submit:hover { background: #1a252f; }
-
-        /* --- FOOTER --- */
-        footer {
-            background: #1a252f;
-            color: #95a5a6;
-            text-align: center;
-            padding: 30px 0;
-            margin-top: 50px;
-            border-top: 5px solid var(--accent);
-        }
-
-        /* --- WHATSAPP FLOTANTE --- */
-        .whatsapp-float {
-            position: fixed;
-            width: 60px;
-            height: 60px;
-            bottom: 25px;
-            right: 25px;
-            background-color: #25d366;
-            color: #FFF;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
-            z-index: 100;
+        /* La pista larga que se mueve sola */
+        .slide-track {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            gap: 30px; /* Espacio entre tarjetas */
+            /* Ancho calculado: (300px ancho tarjeta + 30px gap) * 12 items = aprox 4000px */
+            width: calc(330px * 12); 
+            animation: scroll 25s linear infinite;
+        }
+        
+        /* Animación Infinita */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { 
+                /* Se mueve hacia la izquierda el ancho exacto de la mitad de los elementos (6 items) */
+                /* (300px + 30px) * 6 = 1980px */
+                transform: translateX(calc(-330px * 6)); 
+            }
+        }
+
+        /* Estilo de la tarjeta individual en el slider */
+        .service-card {
+            width: 300px; /* Ancho fijo para que la matemática funcione */
+            flex-shrink: 0; /* Evita que se encojan */
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
             transition: transform 0.3s;
         }
 
-        .whatsapp-float:hover {
-            transform: scale(1.1);
-            background-color: #20ba5a;
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card img { width: 100%; height: 220px; object-fit: cover; }
+        .service-card-content { padding: 25px; text-align: center; }
+        .service-card-content h3 { color: var(--primary); font-size: 1.4em; margin-bottom: 10px; }
+
+        /* --- PROYECTOS (MANUAL SWIPE) --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .project-card {
+            background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #eee; position: relative;
         }
 
-        /* --- RESPONSIVE (Móvil) --- */
-        @media (max-width: 768px) {
-            .nav-content {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .nav-logo-img {
-                height: 60px; /* Logo un poco más chico en celular */
-            }
+        .project-slider {
+            display: flex;
+            overflow-x: auto;
+            height: 280px;
+            width: 100%;
+            scrollbar-width: none; 
+            cursor: grab; 
+            cursor: -webkit-grab;
+        }
+        
+        .project-slider.active { cursor: grabbing; cursor: -webkit-grabbing; }
+        .project-slider::-webkit-scrollbar { display: none; }
 
-            .hero-content h1 { font-size: 2em; }
-            .contact-grid { grid-template-columns: 1fr; }
+        .project-slider img {
+            flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover;
+            user-select: none; -webkit-user-drag: none; 
+        }
+
+        .project-tag {
+            position: absolute; top: 15px; left: 15px; background: var(--accent); color: white;
+            padding: 4px 12px; border-radius: 4px; font-size: 0.85em; font-weight: bold; z-index: 10; pointer-events: none;
+        }
+
+        .swipe-hint {
+            position: absolute; top: 245px; right: 15px; background: rgba(0,0,0,0.6); color: white;
+            padding: 3px 10px; border-radius: 20px; font-size: 0.75em; pointer-events: none; z-index: 10;
+        }
+
+        .project-content { padding: 20px; }
+        .project-content h3 { color: var(--primary); font-size: 1.3em; margin-bottom: 10px; }
+        .project-details-list { list-style: none; padding: 0; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
+        .project-details-list li { font-size: 0.9em; color: #555; margin-bottom: 5px; }
+        .project-details-list li::before { content: '✓ '; color: var(--accent); font-weight: bold; }
+
+        /* --- CONTACTO --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; background: var(--white); padding: 40px; border-radius: 15px; }
+        .contact-info h3 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: inline-block; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--primary); }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .btn-submit:hover { background: #1a252f; }
+
+        /* --- FOOTER & WHATSAPP --- */
+        footer { background: #1a252f; color: #aaa; text-align: center; padding: 30px 0; margin-top: 50px; border-top: 5px solid var(--accent); }
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: #25d366; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 100; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); background: #20ba5a; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .nav-content { flex-direction: column; gap: 15px; }
+            .nav-brand { flex-direction: column; text-align: center; }
+            .nav-logo-img { height: 70px; }
             .nav-links { flex-wrap: wrap; justify-content: center; }
+            .hero-content h1 { font-size: 2em; }
+            .gallery-grid, .contact-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -330,15 +196,19 @@
 
     <nav class="navbar">
         <div class="container nav-content">
-            <a href="#inicio" class="nav-logo-container">
-                <img src="images/LOGOB.png" alt="Logo Servicios Generales ELR" class="nav-logo-img">
+            <a href="#inicio" class="nav-brand">
+                <img src="images/LOGOB.png" alt="Logo ELR" class="nav-logo-img">
+                <div class="brand-text">
+                    <span class="brand-name">SERVICIOS GENERALES</span>
+                    <span class="brand-sub">EDUARDO LOPEZ RÍOS</span>
+                </div>
             </a>
-            
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
                 <li><a href="#nosotros">Nosotros</a></li>
-                <li><a href="#contacto" class="btn-cotizar">Cotizar Ahora</a></li>
+                <li><a href="#contacto" class="btn-cotizar">Cotizar</a></li>
             </ul>
         </div>
     </nav>
@@ -346,8 +216,8 @@
     <header id="inicio" class="hero">
         <div class="container hero-content">
             <div>
-                <h1>Servicios Generales Eduardo Lopez Ríos</h1>
-                <p>Expertos en mantenimiento industrial, soldadura y estructuras metálicas. Calidad y seguridad garantizada.</p>
+                <h1>Soluciones Integrales para la Industria y Minería</h1>
+                <p>Especialistas en Mantenimiento Mecánico, Hidráulica y Soldadura en Iquitos y Pucallpa.</p>
                 <a href="#servicios" class="btn-hero">Ver Servicios</a>
             </div>
         </div>
@@ -357,72 +227,209 @@
         <div class="container">
             <div class="section-title">
                 <h2>Nuestros Servicios</h2>
-                <p>Soluciones integrales para la industria moderna.</p>
+                <p>Soluciones técnicas certificadas para equipos de perforación.</p>
             </div>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <img src="images/arenado.png" alt="Servicio de Arenado">
-                    <div class="service-card-content">
-                        <h3>Arenado Industrial</h3>
-                        <p>Limpieza abrasiva profunda para eliminar óxido y contaminantes, preparando superficies perfectas.</p>
+            <div class="slider-container">
+                <div class="slide-track">
+                    
+                    <div class="service-card">
+                        <img src="images/arenado.png" alt="Servicio de Arenado">
+                        <div class="service-card-content">
+                            <h3>Arenado</h3>
+                            <p>Limpieza abrasiva profesional.</p>
+                        </div>
                     </div>
-                </div>
+                    
+                    <div class="service-card">
+                        <img src="images/pintado.png" alt="Servicio de Pintado">
+                        <div class="service-card-content">
+                            <h3>Pintado</h3>
+                            <p>Recubrimientos industriales.</p>
+                        </div>
+                    </div>
 
-                <div class="service-card">
-                    <img src="images/pintado.png" alt="Servicio de Pintado">
-                    <div class="service-card-content">
-                        <h3>Pintado Industrial</h3>
-                        <p>Aplicación de recubrimientos epóxicos y poliuretanos para máxima protección anticorrosiva.</p>
+                    <div class="service-card">
+                        <img src="images/mecanica.png" alt="Servicio de Mecánica">
+                        <div class="service-card-content">
+                            <h3>Mecánica</h3>
+                            <p>Mantenimiento y reparación.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="service-card">
-                    <img src="images/mecanica.png" alt="Servicio de Mecánica">
-                    <div class="service-card-content">
-                        <h3>Mecánica</h3>
-                        <p>Mantenimiento preventivo y correctivo de maquinaria, ajuste de piezas y montaje de equipos.</p>
+                    <div class="service-card">
+                        <img src="images/electrico.png" alt="Servicio Eléctrico">
+                        <div class="service-card-content">
+                            <h3>Electricidad</h3>
+                            <p>Instalaciones y tableros.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="service-card">
-                    <img src="images/electrico.png" alt="Servicio Eléctrico">
-                    <div class="service-card-content">
-                        <h3>Electricidad</h3>
-                        <p>Instalaciones de tableros, cableado estructurado, automatización y mantenimiento eléctrico.</p>
+                    <div class="service-card">
+                        <img src="images/soldadura.png" alt="Servicio de Soldadura">
+                        <div class="service-card-content">
+                            <h3>Soldadura</h3>
+                            <p>Estructuras y unión.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="service-card">
-                    <img src="images/soldadura.png" alt="Servicio de Soldadura">
-                    <div class="service-card-content">
-                        <h3>Soldadura</h3>
-                        <p>Soldadura especializada (TIG, MIG/MAG, Arco) para estructuras pesadas y reparaciones críticas.</p>
+                    <div class="service-card">
+                        <img src="images/carpinteria.png" alt="Servicio de Carpintería">
+                        <div class="service-card-content">
+                            <h3>Carpintería</h3>
+                            <p>Encofrados y madera.</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="service-card">
-                    <img src="images/carpinteria.png" alt="Servicio de Carpintería">
-                    <div class="service-card-content">
-                        <h3>Carpintería</h3>
-                        <p>Diseño y fabricación de encofrados, parihuelas y estructuras de madera para soporte industrial.</p>
+                    <div class="service-card">
+                        <img src="images/arenado.png" alt="Servicio de Arenado">
+                        <div class="service-card-content">
+                            <h3>Arenado</h3>
+                            <p>Limpieza abrasiva profesional.</p>
+                        </div>
                     </div>
+                    
+                    <div class="service-card">
+                        <img src="images/pintado.png" alt="Servicio de Pintado">
+                        <div class="service-card-content">
+                            <h3>Pintado</h3>
+                            <p>Recubrimientos industriales.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="images/mecanica.png" alt="Servicio de Mecánica">
+                        <div class="service-card-content">
+                            <h3>Mecánica</h3>
+                            <p>Mantenimiento y reparación.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="images/electrico.png" alt="Servicio Eléctrico">
+                        <div class="service-card-content">
+                            <h3>Electricidad</h3>
+                            <p>Instalaciones y tableros.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="images/soldadura.png" alt="Servicio de Soldadura">
+                        <div class="service-card-content">
+                            <h3>Soldadura</h3>
+                            <p>Estructuras y unión.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <img src="images/carpinteria.png" alt="Servicio de Carpintería">
+                        <div class="service-card-content">
+                            <h3>Carpintería</h3>
+                            <p>Encofrados y madera.</p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="nosotros" class="section-padding about-section">
+    <section id="proyectos" class="section-padding" style="background-color: #fff; border-top: 1px solid #eee;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Proyectos Recientes</h2>
+                <p>Mantén presionado y arrastra para ver más detalles.</p>
+            </div>
+
+            <div class="gallery-grid">
+                
+                <div class="project-card">
+                    <span class="project-tag">Hidráulica</span>
+                    <span class="swipe-hint">↔ Arrastra</span>
+                    <div class="project-slider">
+                        <img src="images/Malacate.png" alt="Malacate Vista 1">
+                        <img src="images/Malacate2.png" alt="Malacate Vista 2">
+                        <img src="images/Malacate3.png" alt="Malacate Vista 2">
+                    </div>
+                    <div class="project-content">
+                        <h3>Malacate y Winches</h3>
+                        <p>Mantenimiento integral de líneas hidráulicas y neumáticas.</p>
+                        <ul class="project-details-list">
+                            <li>Instalación de mangueras hidráulicas nuevas.</li>
+                            <li>Cambio de líneas de aire y engrase.</li>
+                            <li>Mantenimiento de líneas de enfriador de freno.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Potencia</span>
+                    <span class="swipe-hint">↔ Arrastra</span>
+                    <div class="project-slider">
+                        <img src="images/Llave1.png" alt="Floorhand Vista 1">
+                        <img src="images/Llave2.png" alt="Floorhand Vista 2">
+                        <img src="images/Llave3.png" alt="Floorhand Vista 3">
+                    </div>
+                    <div class="project-content">
+                        <h3>Llave de Torque Floorhand</h3>
+                        <p>Montaje y puesta a punto de sistema de potencia.</p>
+                        <ul class="project-details-list">
+                            <li>Fabricación de mangueras de potencia.</li>
+                            <li>Instalación de líneas de control.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Motor Diesel</span>
+                    <span class="swipe-hint">↔ Arrastra</span>
+                    <div class="project-slider">
+                        <img src="images/Motor1.png" alt="Motor CAT Vista 1">
+                        <img src="images/Motor2.png" alt="Motor CAT Vista 2">
+                        <img src="images/Motor3.png" alt="Motor CAT Vista 3">
+                    </div>
+                    <div class="project-content">
+                        <h3>MANGUERA DE LINEAS DE SISTEMA DE AIRE Y DIESEL MOTOR CAT 3512</h3>
+                        <p>Mantenimiento de sistemas auxiliares.</p>
+                        <ul class="project-details-list">
+                            <li>Cambio de líneas de sistema de aire.</li>
+                            <li>Renovación de líneas diesel.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Control</span>
+                    <span class="swipe-hint">↔ Arrastra</span>
+                    <div class="project-slider">
+                        <img src="images/Consola1.png" alt="Consola Vista 1">
+                        <img src="images/Consola2.png" alt="Consola Vista 2">
+                        <img src="images/Consola3.png" alt="Consola Vista 3">
+                    </div>
+                    <div class="project-content">
+                        <h3>Consola de Perforador</h3>
+                        <p>Renovación de conexiones hidráulicas.</p>
+                        <ul class="project-details-list">
+                            <li>Desmontaje y montaje de mangueras.</li>
+                            <li>Verificación de manómetros y válvulas.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="section-padding" style="background: white;">
         <div class="container">
             <div class="section-title">
                 <h2>Sobre Nosotros</h2>
             </div>
             <div style="text-align: center; max-width: 800px; margin: 0 auto;">
                 <p style="font-size: 1.2em; color: #555;">
-                    En <strong>Servicios Generales Eduardo Lopez Ríos</strong>, somos especialistas comprometidos con la excelencia operativa. 
-                    Con amplia experiencia en el sector industrial, brindamos soluciones que optimizan la productividad y garantizan la seguridad de sus instalaciones.
+                    <strong>Servicios Generales Eduardo Lopez Ríos</strong> (RUC 10805080634) es su aliado estratégico en la selva peruana.
                     <br><br>
-                    Nuestro equipo técnico está altamente capacitado para responder ante cualquier desafío de mantenimiento, fabricación o reparación.
+                    Nos especializamos en mantenimiento mecánico, soldadura y sistemas hidráulicos. Con base en Iquitos, atendemos proyectos en Callería, Coronel Portillo y toda la región Ucayali.
                 </p>
             </div>
         </div>
@@ -432,48 +439,31 @@
         <div class="container">
             <div class="section-title">
                 <h2>Contáctanos</h2>
-                <p>Estamos listos para atender su proyecto. Solicite una cotización hoy mismo.</p>
+                <p>Atención inmediata en Iquitos y Pucallpa.</p>
             </div>
 
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h3>Información de Contacto</h3>
+                    <h3>Datos de Contacto</h3>
                     <p><strong>📞 Celular:</strong><br>990-011-709</p>
-                    <p><strong>📍 Ubicación:</strong><br>Disponible en Lima y Provincias</p>
-                    <p><strong>📧 Correo:</strong><br>contacto@serviciosgeneraleselr.com</p>
-                    <p><strong>⏰ Horario de Atención:</strong><br>Lunes a Sábado: 8:00 AM - 6:00 PM</p>
+                    <p><strong>📍 Dirección:</strong><br>Calle Callao #760, Iquitos - Perú.</p>
+                    <p><strong>📧 Email:</strong><br>contacto@serviciosgeneraleselr.com</p>
                 </div>
 
                 <form>
                     <div class="form-group">
-                        <label>Nombre Completo / Empresa:</label>
-                        <input type="text" placeholder="Ej: Juan Pérez SAC" required>
+                        <label>Nombre / Empresa:</label>
+                        <input type="text" placeholder="Ej: Petrolera SAC" required>
                     </div>
-                    
                     <div class="form-group">
-                        <label>Teléfono de Contacto:</label>
-                        <input type="text" placeholder="Para llamarlo" required>
+                        <label>Teléfono:</label>
+                        <input type="text" placeholder="Su número" required>
                     </div>
-
                     <div class="form-group">
-                        <label>Servicio Requerido:</label>
-                        <select>
-                            <option>Seleccione una opción...</option>
-                            <option>Soldadura y Estructuras</option>
-                            <option>Mantenimiento Mecánico</option>
-                            <option>Servicios Eléctricos</option>
-                            <option>Arenado y Pintura</option>
-                            <option>Carpintería</option>
-                            <option>Otro</option>
-                        </select>
+                        <label>Requerimiento:</label>
+                        <textarea rows="4" placeholder="Ej: Cotización para mantenimiento de Top Drive..."></textarea>
                     </div>
-
-                    <div class="form-group">
-                        <label>Detalles del Proyecto:</label>
-                        <textarea rows="4" placeholder="Describa brevemente lo que necesita..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-submit">ENVIAR MENSAJE</button>
+                    <button type="submit" class="btn-submit">SOLICITAR COTIZACIÓN</button>
                 </form>
             </div>
         </div>
@@ -481,7 +471,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 Servicios Generales Eduardo Lopez Ríos. Todos los derechos reservados.</p>
+            <p>&copy; 2025 Servicios Generales Eduardo Lopez Ríos. RUC: 10805080634.</p>
         </div>
     </footer>
 
@@ -491,5 +481,43 @@
         </svg>
     </a>
 
+    <script>
+        const sliders = document.querySelectorAll('.project-slider');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        sliders.forEach(slider => {
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('active');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+
+            const stopDrag = () => {
+                if(isDown) {
+                    isDown = false;
+                    slider.classList.remove('active');
+                    
+                    // --- CAMBIO IMPORTANTE ---
+                    // He eliminado la línea que hacía que regresara al principio.
+                    // Ahora se queda donde lo dejaste.
+                    // slider.scrollTo({ left: 0, behavior: 'smooth' }); 
+                }
+            };
+
+            slider.addEventListener('mouseleave', stopDrag);
+            slider.addEventListener('mouseup', stopDrag);
+
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2; 
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+    </script>
 </body>
 </html>
